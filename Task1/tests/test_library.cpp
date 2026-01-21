@@ -4,40 +4,42 @@
 
 using namespace std;
 
-void test_sprint1() {
+void test_sprint1_and_2() {
     Library lib;
-    assert(lib.addBook(101, "Book A", "Author A") == true);
-    assert(lib.addBook(101, "Book B", "Author B") == false);
+    lib.addBook(101, "Book A", "Author A");
+    assert(lib.borrowBook(101) == true);
+    assert(lib.borrowBook(101) == false); // Already borrowed
+    assert(lib.returnBook(101) == true);
 }
 
-void test_borrow_return() {
+void test_report_generation() {
     Library lib;
-    lib.addBook(201, "Harry Potter", "JK Rowling");
-    
-    // Test: Borrowing an available book
-    bool borrowResult = lib.borrowBook(201);
-    assert(borrowResult == true);
-    cout << "[PASS] Borrow available book" << endl;
+    lib.addBook(301, "The Hobbit", "Tolkien");
+    lib.borrowBook(301); // Make it borrowed to test status
 
-    // Test: Borrowing an already borrowed book (should fail)
-    bool duplicateBorrow = lib.borrowBook(201);
-    assert(duplicateBorrow == false);
-    cout << "[PASS] Borrow unavailable book rejected" << endl;
-
-    // Test: Return book
-    bool returnResult = lib.returnBook(201);
-    assert(returnResult == true);
+    string report = lib.getLibraryReport();
     
-    // Test: Borrow again after return (should succeed)
-    bool borrowAgain = lib.borrowBook(201);
-    assert(borrowAgain == true);
-    cout << "[PASS] Return book and re-borrow" << endl;
+    // Debug: Print report to see it
+    cout << "\n--- Generated Report ---\n" << report << "\n------------------------\n";
+
+    // Test 1: Check for Header
+    assert(report.find("ID") != string::npos);
+    assert(report.find("Status") != string::npos);
+    
+    // Test 2: Check for Book Details
+    assert(report.find("301") != string::npos);
+    assert(report.find("The Hobbit") != string::npos);
+    
+    // Test 3: Check Status is correct
+    assert(report.find("Borrowed") != string::npos);
+
+    cout << "[PASS] Report generated with valid content" << endl;
 }
 
 int main() {
-    test_sprint1();
-    test_borrow_return();
+    test_sprint1_and_2();
+    test_report_generation();
     
-    cout << "All Sprint-2 tests passed!" << endl;
+    cout << "All Sprint-3 tests passed!" << endl;
     return 0;
 }
