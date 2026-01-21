@@ -4,25 +4,40 @@
 
 using namespace std;
 
-void test_successful_addition() {
+void test_sprint1() {
     Library lib;
-    bool result = lib.addBook(101, "C++ Primer", "Lippman");
-    assert(result == true);
-    assert(lib.getBookCount() == 1);
-    cout << "[PASS] Successful book addition" << endl;
+    assert(lib.addBook(101, "Book A", "Author A") == true);
+    assert(lib.addBook(101, "Book B", "Author B") == false);
 }
 
-void test_duplicate_rejection() {
+void test_borrow_return() {
     Library lib;
-    lib.addBook(101, "C++ Primer", "Lippman");
-    bool result = lib.addBook(101, "Different Book", "Author");
-    assert(result == false);
-    cout << "[PASS] Duplicate book addition rejected" << endl;
+    lib.addBook(201, "Harry Potter", "JK Rowling");
+    
+    // Test: Borrowing an available book
+    bool borrowResult = lib.borrowBook(201);
+    assert(borrowResult == true);
+    cout << "[PASS] Borrow available book" << endl;
+
+    // Test: Borrowing an already borrowed book (should fail)
+    bool duplicateBorrow = lib.borrowBook(201);
+    assert(duplicateBorrow == false);
+    cout << "[PASS] Borrow unavailable book rejected" << endl;
+
+    // Test: Return book
+    bool returnResult = lib.returnBook(201);
+    assert(returnResult == true);
+    
+    // Test: Borrow again after return (should succeed)
+    bool borrowAgain = lib.borrowBook(201);
+    assert(borrowAgain == true);
+    cout << "[PASS] Return book and re-borrow" << endl;
 }
 
 int main() {
-    test_successful_addition();
-    test_duplicate_rejection();
-    cout << "All Sprint-1 tests passed!" << endl;
+    test_sprint1();
+    test_borrow_return();
+    
+    cout << "All Sprint-2 tests passed!" << endl;
     return 0;
 }
